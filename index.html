@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Feliz Día Papá</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#040d24;
+    overflow-x:hidden;
+    font-family:'Cinzel', serif;
+}
+
+/* Fondo brillante */
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at top,#19376d 0%,#040d24 40%);
+    z-index:-2;
+}
+
+.estrellas{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+}
+
+.estrellas span{
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:#ffd76a;
+    border-radius:50%;
+    animation:brillar 3s infinite alternate;
+}
+
+@keyframes brillar{
+    from{opacity:.2;}
+    to{
+        opacity:1;
+        box-shadow:0 0 15px gold;
+    }
+}
+
+/* Tarjetas */
+
+.tarjeta{
+    width:88%;
+    max-width:800px;
+    margin:80px auto;
+    padding:35px;
+    border-radius:30px;
+
+    border:2px solid #d4af37;
+
+    background:
+    linear-gradient(
+        rgba(7,15,40,.92),
+        rgba(9,20,55,.92)
+    );
+
+    box-shadow:
+    0 0 20px rgba(212,175,55,.25),
+    inset 0 0 20px rgba(212,175,55,.1);
+
+    opacity:0;
+    transform:translateY(60px);
+    transition:1s;
+}
+
+.tarjeta.visible{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* Encabezado */
+
+.titulo{
+    text-align:center;
+}
+
+.titulo img{
+    width:260px;
+    height:260px;
+    border-radius:50%;
+    object-fit:cover;
+
+    border:5px solid gold;
+
+    box-shadow:
+    0 0 30px gold,
+    0 0 60px rgba(255,215,0,.3);
+}
+
+h1{
+    color:#f5d98f;
+    margin-top:25px;
+    font-size:3rem;
+}
+
+.sub{
+    color:#d8c690;
+    margin-top:10px;
+}
+
+/* Texto */
+
+.mensaje{
+    color:white;
+    text-align:center;
+    font-size:1.25rem;
+    line-height:2;
+}
+
+/* Fotos */
+
+.foto{
+    width:100%;
+    border-radius:25px;
+    border:3px solid gold;
+    box-shadow:0 0 25px rgba(255,215,0,.3);
+}
+
+/* Firma */
+
+.firma{
+    text-align:center;
+    color:#f7d98f;
+    font-size:3rem;
+    font-family:'Pinyon Script', cursive;
+}
+
+/* Flecha */
+
+.bajar{
+    color:gold;
+    text-align:center;
+    font-size:2rem;
+    margin-top:20px;
+    animation:subirbajar 1.5s infinite;
+}
+
+@keyframes subirbajar{
+    50%{
+        transform:translateY(10px);
+    }
+}
+
+audio{
+    position:fixed;
+    bottom:15px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:999;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="estrellas" id="estrellas"></div>
+
+<audio autoplay controls loop>
+    <source src="viejo.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PORTADA -->
+
+<section class="tarjeta">
+
+<div class="titulo">
+
+<img src="papá1.jpg">
+
+<h1>Feliz Día Papá</h1>
+
+<p class="sub">
+Gracias por todo lo que haces por mí
+</p>
+
+<div class="bajar">↓</div>
+
+</div>
+
+</section>
+
+<!-- MENSAJE 1 -->
+
+<section class="tarjeta">
+
+<div class="mensaje">
+
+Papá, hoy quiero agradecerte por cada consejo,
+por cada esfuerzo y por cada momento que has
+estado a mi lado.
+
+<br><br>
+
+Tu ejemplo me inspira todos los días.
+
+</div>
+
+</section>
+
+<!-- FOTO -->
+
+<section class="tarjeta">
+
+<img src="papa2.jpg" class="foto">
+
+</section>
+
+<!-- MENSAJE 2 -->
+
+<section class="tarjeta">
+
+<div class="mensaje">
+
+Gracias por enseñarme a ser fuerte,
+a levantarme cuando algo sale mal
+y a nunca rendirme.
+
+</div>
+
+</section>
+
+<!-- FOTO -->
+
+<section class="tarjeta">
+
+<img src="papá1.jpg" class="foto">
+
+</section>
+
+<!-- MENSAJE 3 -->
+
+<section class="tarjeta">
+
+<div class="mensaje">
+
+No importa cuántos años pasen,
+siempre serás una de las personas
+más importantes de mi vida.
+
+</div>
+
+</section>
+
+<!-- FOTO -->
+
+<section class="tarjeta">
+
+<img src="papá3.jpg" class="foto">
+
+</section>
+
+<!-- FINAL -->
+
+<section class="tarjeta">
+
+<div class="firma">
+
+Te quiero mucho, Papá ❤️
+
+</div>
+
+</section>
+
+<script>
+
+/* Estrellas */
+
+const estrellas = document.getElementById("estrellas");
+
+for(let i=0;i<80;i++){
+
+let s=document.createElement("span");
+
+s.style.left=Math.random()*100+"%";
+s.style.top=Math.random()*100+"%";
+
+s.style.animationDelay=Math.random()*3+"s";
+
+estrellas.appendChild(s);
+}
+
+/* Aparición al hacer scroll */
+
+const tarjetas=document.querySelectorAll(".tarjeta");
+
+function mostrar(){
+
+tarjetas.forEach(t=>{
+
+const pos=t.getBoundingClientRect().top;
+
+if(pos<window.innerHeight-100){
+t.classList.add("visible");
+}
+
+});
+
+}
+
+window.addEventListener("scroll",mostrar);
+
+mostrar();
+
+</script>
+
+</body>
+</html>
